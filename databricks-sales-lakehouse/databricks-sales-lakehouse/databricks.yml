@@ -1,0 +1,19 @@
+# Databricks Asset Bundle: deploy with `databricks bundle deploy -t dev`
+bundle:
+  name: sales_lakehouse
+
+variables:
+  catalog:
+    default: workspace
+  schema:
+    default: sales_lakehouse
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://<your-workspace>.cloud.databricks.com
